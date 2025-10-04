@@ -1,0 +1,30 @@
+# EXAMPLE USAGE:
+#
+#   Refer for explanation to following link:
+#   https://lefthook.dev/configuration/
+#
+# pre-push:
+#   jobs:
+#     - name: packages audit
+#       tags:
+#         - frontend
+#         - security
+#       run: yarn audit
+#
+#     - name: gems audit
+#       tags:
+#         - backend
+#         - security
+#       run: bundle audit
+#
+pre-commit:
+  jobs:
+    - name: lint
+      script: "golangci-lint run {staged_files}"
+      runner: go tool
+      glob: "*.go"
+
+    - name: format
+      script: "golangci-lint fmt {staged_files}"
+      runner: go tool
+      glob: "*.go"
